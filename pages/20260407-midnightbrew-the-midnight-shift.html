@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MidnightBrew | The Midnight Shift</title>
+    <style>
+        :root {
+            --midnight-blue: #0a1128;
+            --charcoal: #1e2a3a;
+            --gold: #d4af37;
+            --light-blue: #2c3e50;
+            --text-light: #f5f7fa;
+            --text-muted: #bdc3c7;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: var(--midnight-blue);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--light-blue);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .logo span {
+            color: var(--text-light);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0;
+            text-align: center;
+            background: linear-gradient(135deg, var(--midnight-blue) 0%, var(--charcoal) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .hero h1 .highlight {
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--midnight-blue);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--gold);
+        }
+        
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background-color: var(--charcoal);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--text-light);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--light-blue);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+        
+        .feature-card p {
+            color: var(--text-muted);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 0;
+            background-color: var(--midnight-blue);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial {
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 3px solid var(--gold);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-info h4 {
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+        }
+        
+        .author-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        /* Products */
+        .products {
+            padding: 5rem 0;
+            background-color: var(--charcoal);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--light-blue);
+        }
+        
+        .product-image {
+            height: 200px;
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 3rem;
+        }
+        
+        .product-content {
+            padding: 1.5rem;
+        }
+        
+        .product-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+        
+        .product-content p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .product-price {
+            color: var(--gold);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .product-button {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            background-color: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 5px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .product-button:hover {
+            background-color: var(--gold);
+            color: var(--midnight-blue);
+        }
+        
+        /* CTA Section */
+        .final-cta {
+            padding: 5rem 0;
+            text-align: center;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--midnight-blue) 100%);
+        }
+        
+        .final-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+        
+        .final-cta p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            background-color: #0a0e1a;
+            border-top: 1px solid var(--light-blue);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h4 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section ul li a:hover {
+            color: var(--gold);
+        }
+        
+        .copyright {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--light-blue);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero, .features, .testimonials, .products, .final-cta {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="#" class="logo">Midnight<span>Brew</span></a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Your day job ends at <span class="highlight">9</span>. <br>Your real work begins at <span class="highlight">9:01</span>.</h1>
+            <p>Welcome to #TheMidnightShift — where passion projects come alive. Fuel your late-night creativity with smooth, low-acidity cold brew designed for sustained focus without jitters or crashes.</p>
+            <a href="#products" class="cta-button">Start Your Midnight Shift</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why MidnightBrew for Your Midnight Shift</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Sustained Energy</h3>
+                    <p>Slow-release caffeine provides 6-8 hours of smooth focus without the 3 PM crash. Perfect for marathon creative sessions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">😌</div>
+                    <h3>No Jitters, Just Flow</h3>
+                    <p>Low-acidity cold brew process eliminates the anxiety and stomach issues of traditional coffee. Stay in the zone.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌙</div>
+                    <h3>The Perfect Transition Ritual</h3>
+                    <p>Mark the shift from day job to passion project with a premium experience. Your mind deserves better than anxiety in a cup.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Join 50,000+ Night Owls</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">"By day I'm a financial analyst. By night, I'm building my ceramic studio. MidnightBrew is the ritual that separates my two worlds."</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Alex Chen</h4>
+                            <p>Financial Analyst → Ceramic Artist</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Traditional coffee gave me anxiety during late-night coding sessions. MidnightBrew gives me clarity. It's become essential to my side hustle."</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Sam Rivera</h4>
+                            <p>Software Engineer → App Founder</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"The midnight shift is when my novel comes alive. This cold brew sustains me through chapters without interrupting the creative flow."</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Jordan Lee</h4>
+                            <p>Marketing Manager → Novelist</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+        <div class="container">
+            <h2 class="section-title">Fuel Your Passion Project</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">☕</div>
+                    <div class="product-content">
+                        <h3>Midnight Shift Starter Kit</h3>
+                        <p>Everything you need to begin: 4 bottles of cold brew, branded tumbler, and late-night productivity guide.</p>
+                        <div class="product-price">$49.99</div>
+                        <a href="#" class="product-button">Add to Cart</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">📦</div>
+                    <div class="product-content">
+                        <h3>Monthly Subscription</h3>
+                        <p>Never run out of fuel. 8 bottles delivered monthly, plus exclusive access to Midnight Society events.</p>
+                        <div class="product-price">$34.99/month</div>
+                        <a href="#" class="product-button">Subscribe Now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🎁</div>
+                    <div class="product-content">
+                        <h3>Creator's Bundle</h3>
+                        <p>12 bottles, limited edition notebook, noise-cancelling playlist, and priority community access.</p>
+                        <div class="product-price">$89.99</div>
+                        <a href="#" class="product-button">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>What's Your Midnight Shift?</h2>
+            <p>Whether you're coding an app, writing a novel, building a brand, or creating art — your passion deserves better fuel. Join the community of professionals who know the most important work happens after hours.</p>
+            <a href="#" class="cta-button">Begin Your Second Act</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>MidnightBrew</h4>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#">All Products</a></li>
+                        <li><a href="#">Subscriptions</a></li>
+                        <li><a href="#">Gift Cards</a></li>
+                        <li><a href="#">Wholesale</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="#">#TheMidnightShift</a></li>
+                        <li><a href="#">Midnight Society</a></li>
+                        <li><a href="#">Creator Stories</a></li>
+                        <li><a href="#">Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping</a></li>
+                        <li><a href="#">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 MidnightBrew. All rights reserved. #TheMidnightShift</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
